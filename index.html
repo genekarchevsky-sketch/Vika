@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Італійська Пригода Сім'ї | Подарунковий Комікс</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Caveat:wght@600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <!-- FontAwesome for cinematic control icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Interactive Gift Box Overlay -->
+    <div class="gift-overlay" id="giftOverlay">
+        <div class="gift-box" id="giftBox">
+            <div class="gift-ribbon-v" id="ribbonV"></div>
+            <div class="gift-ribbon-h" id="ribbonH"></div>
+            <div class="gift-bow-container" id="giftBow">
+                <div class="gift-bow-loop loop-left"></div>
+                <div class="gift-bow-loop loop-right"></div>
+                <div class="gift-bow-center"></div>
+                <div class="gift-bow-ribbon ribbon-left"></div>
+                <div class="gift-bow-ribbon ribbon-right"></div>
+            </div>
+            <div class="gift-tag">
+                <span class="tag-title">Подарунок</span>
+                <span class="tag-desc">Відпустка 2026 🇮🇹</span>
+            </div>
+            <div class="gift-prompt">Натисни на бант, щоб відкрити...</div>
+        </div>
+    </div>
+
+    <!-- Mobile Drawers Backdrop -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <div class="app-container">
+        <!-- Main Dashboard Header -->
+        <header class="app-header">
+            <button class="mobile-toggle-btn" id="btnToggleStoryboard" title="Список сторінок"><i class="fa-solid fa-bars"></i></button>
+            <div class="logo-area">
+                <i class="fa-solid fa-gift logo-icon"></i>
+                <div class="logo-text">
+                    <h1>Італійська Пригода</h1>
+                    <span>«La Dolce Vita» — Альбом-Комікс</span>
+                </div>
+            </div>
+            <div class="header-status">
+                <div class="status-badge live">
+                    <span class="pulse-dot"></span>
+                    ВІДПУСТКА 2026
+                </div>
+                <button class="mobile-toggle-btn" id="btnToggleDirector" title="Налаштування звуку"><i class="fa-solid fa-gear"></i></button>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Left Side: Storyboard Index -->
+            <aside class="side-panel storyboard-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-book-open"></i> Сторінки Альбому</h2>
+                    <span class="shot-counter">9 Слайдів</span>
+                </div>
+                <div class="storyboard-list" id="storyboardList">
+                    <!-- Slide 1 -->
+                    <div class="storyboard-card active" data-page="0">
+                        <div class="card-thumb slide-1-thumb">
+                            <span class="time-tag">Слайд 1</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>1. Обкладинка</h3>
+                            <p class="desc">Фотоальбом «Відпустка 2026». Початок сімейної подорожі в Італію.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="storyboard-card" data-page="1">
+                        <div class="card-thumb slide-2-thumb">
+                            <span class="time-tag">Слайд 2</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>2. Золота монета</h3>
+                            <p class="desc">Син знаходить під тарілкою джелато старовинну монету на озері Гарда.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="storyboard-card" data-page="2">
+                        <div class="card-thumb slide-3-thumb">
+                            <span class="time-tag">Слайд 3</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>3. Поява лиходіїв</h3>
+                            <p class="desc">З'являються чорні Alfa Romeo. Стильні шукачі скарбів починають переслідування.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="storyboard-card" data-page="3">
+                        <div class="card-thumb slide-4-thumb">
+                            <span class="time-tag">Слайд 4</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>4. Венеціанська погоня</h3>
+                            <p class="desc">Гонитва на кольорових Веспах через мости та канали Венеції.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="storyboard-card" data-page="4">
+                        <div class="card-thumb slide-5-thumb">
+                            <span class="time-tag">Слайд 5</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>5. Таємні знаки</h3>
+                            <p class="desc">Мама на ходу розгадує символи на золотій монеті.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 6 -->
+                    <div class="storyboard-card" data-page="5">
+                        <div class="card-thumb slide-6-thumb">
+                            <span class="time-tag">Слайд 6</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>6. Дрифт біля Колізею</h3>
+                            <p class="desc">Тато робить трюк, піци розлітаються на ринку, голуби злітають.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 7 -->
+                    <div class="storyboard-card" data-page="6">
+                        <div class="card-thumb slide-7-thumb">
+                            <span class="time-tag">Слайд 7</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>7. Село в Тоскані</h3>
+                            <p class="desc">Сім'я дістається затишного тосканського села на заході сонця.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 8 -->
+                    <div class="storyboard-card" data-page="7">
+                        <div class="card-thumb slide-8-thumb">
+                            <span class="time-tag">Слайд 8</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>8. Скарб знайдено</h3>
+                            <p class="desc">Рецепт піци від шефа. Вечеря сім'ї та лиходіїв у злагоді.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 9 -->
+                    <div class="storyboard-card" data-page="8">
+                        <div class="card-thumb slide-9-thumb">
+                            <span class="time-tag">Слайд 9</span>
+                        </div>
+                        <div class="card-info">
+                            <h3>9. День народження Мами</h3>
+                            <p class="desc">Тато і син вітають маму зі святом, висловлюючи їй своє щире восхищення.</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center Area: Open Photo Album Viewport -->
+            <main class="viewport-area">
+                <div class="canvas-container" id="albumViewport">
+                    
+                    <!-- Open Scrapbook Photo Album -->
+                    <div class="album-book diary-open" id="albumBook">
+                        <!-- Polished Brass-Gold Corners -->
+                        <div class="book-corner guard-top-left"></div>
+                        <div class="book-corner guard-top-right"></div>
+                        <div class="book-corner guard-bottom-left"></div>
+                        <div class="book-corner guard-bottom-right"></div>
+                        
+                        <!-- Left Page (Polaroid Holder) -->
+                        <div class="album-page left-page" id="leftPage">
+                            <div class="polaroid-frame" id="polaroidFrame">
+                                <div class="polaroid-image" id="polaroidImage"></div>
+                                <div class="polaroid-corners">
+                                    <div class="mount top-left"></div>
+                                    <div class="mount top-right"></div>
+                                    <div class="mount bottom-left"></div>
+                                    <div class="mount bottom-right"></div>
+                                </div>
+                                <div class="polaroid-caption" id="polaroidCaption">Відпустка 2026. Італія. Початок...</div>
+                            </div>
+                            
+                            <!-- Dialog Bubbles Overlay -->
+                            <div class="dialog-bubbles-container" id="dialogBubbles">
+                                <!-- Speech bubbles -->
+                            </div>
+                        </div>
+
+                        <!-- Right Page (Diary Notebook) -->
+                        <div class="album-page right-page" id="rightPage">
+                            <div class="diary-notebook">
+                                <div class="diary-header">
+                                    <h3>Щоденник пригод</h3>
+                                    <span class="diary-date" id="diaryDate">14 Липня, 2026</span>
+                                </div>
+                                <div class="diary-content" id="diaryContent">
+                                    <p>Ми нарешті дісталися Італії! Тепле повітря, запах свіжої кави та неймовірні краєвиди озера Гарда...</p>
+                                </div>
+                                <div class="diary-script-box">
+                                    <h4><i class="fa-solid fa-message"></i> Діалоги:</h4>
+                                    <div class="script-lines" id="scriptLines">
+                                        <!-- Dialogue lines -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Overlay UI Page indicator -->
+                    <div class="viewport-overlay-ui">
+                        <div class="page-indicator">
+                            <i class="fa-solid fa-book-open"></i> Сторінка <span id="lblCurrentPage">1</span> з 9
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transport / Page Navigation Bar -->
+                <div class="transport-control-bar">
+                    <div class="control-buttons">
+                        <button class="ctrl-btn" id="btnPrevPage" title="Попередня сторінка"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="ctrl-btn main-play" id="btnSlideshow" title="Слайдшоу (Автовідтворення)"><i class="fa-solid fa-play"></i></button>
+                        <button class="ctrl-btn" id="btnNextPage" title="Наступна сторінка"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    
+                    <div class="timeline-container">
+                        <input type="range" id="pageSlider" min="0" max="8" value="0" step="1">
+                        <div class="timeline-ticks">
+                            <span style="left: 0%;">Обкладинка</span>
+                            <span style="left: 12.5%;">Монета</span>
+                            <span style="left: 25%;">Лиходії</span>
+                            <span style="left: 37.5%;">Венеція</span>
+                            <span style="left: 50%;">Знаки</span>
+                            <span style="left: 62.5%;">Дрифт</span>
+                            <span style="left: 75%;">Тоскана</span>
+                            <span style="left: 87.5%;">Фінал</span>
+                            <span style="left: 100%;">Свято</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Side: Director Tools (Mixer, Settings) -->
+            <aside class="side-panel director-panel">
+                <!-- Section 1: Settings -->
+                <div class="panel-section">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-sliders"></i> Керування Альбомом</h2>
+                    </div>
+                    <div class="control-group">
+                        <label for="slideshowSpeed"><i class="fa-solid fa-clock"></i> Швидкість автогортання</label>
+                        <select id="slideshowSpeed" class="form-select">
+                            <option value="4000">Повільно (4 сек)</option>
+                            <option value="2500" selected>Нормально (2.5 сек)</option>
+                            <option value="1500">Швидко (1.5 сек)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label><i class="fa-solid fa-palette"></i> Оформлення сторінок</label>
+                        <div class="checkbox-row">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="chkVintageFilter" checked> Вінтажний тон (Sepia)
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="checkbox-row">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="chkShowDiary" checked> Показувати щоденник
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Audio Mixer -->
+                <div class="panel-section">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-volume-high"></i> Звуковий Супровід</h2>
+                    </div>
+                    <div class="mixer-channels">
+                        <div class="mixer-channel">
+                            <div class="channel-label"><i class="fa-solid fa-guitar"></i> Мелодія (Мандоліна)</div>
+                            <input type="range" id="volMusic" min="0" max="100" value="70" class="vol-slider">
+                        </div>
+                        <div class="mixer-channel">
+                            <div class="channel-label"><i class="fa-solid fa-book-open"></i> Шурхіт сторінок</div>
+                            <input type="range" id="volPageFlip" min="0" max="100" value="85" class="vol-slider">
+                        </div>
+                        <div class="mixer-channel">
+                            <div class="channel-label"><i class="fa-solid fa-bolt"></i> Спецефекти (Дрифт/Коїн)</div>
+                            <input type="range" id="volSfx" min="0" max="100" value="80" class="vol-slider">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Stamp Decoration -->
+                <div class="panel-section album-details-section">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-passport"></i> Митні Позначки</h2>
+                    </div>
+                    <div class="retro-stamps-grid">
+                        <div class="retro-stamp stamp-roma">
+                            <div class="stamp-border">ROMA</div>
+                            <span class="stamp-date">14-07-26</span>
+                        </div>
+                        <div class="retro-stamp stamp-venezia">
+                            <div class="stamp-border">VENEZIA</div>
+                            <span class="stamp-date">PASS</span>
+                        </div>
+                    </div>
+                    <div class="album-details-text">
+                        <p>Цей інтерактивний комікс створено на основі сімейних фотоматеріалів літньої відпустки в Італії 2026 року.</p>
+                        <strong>Склад команди:</strong>
+                        <ul>
+                            <li><i class="fa-solid fa-user-tie"></i> Іван-чудовий (Водій червоної Веспи)</li>
+                            <li><i class="fa-solid fa-user-ninja"></i> Вікторія-прекрасна (Штурман у сонцезахисних окулярах)</li>
+                            <li><i class="fa-solid fa-child"></i> Максим-фантастичний (Першовідкривач таємної монети)</li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Custom Application Modules -->
+    <script src="audio_synth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
